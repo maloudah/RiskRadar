@@ -1,5 +1,3 @@
-"""Webversie van RiskRadar. Start met: python app.py  en open http://127.0.0.1:5000"""
-
 import os
 
 from flask import Flask, render_template, request
@@ -8,7 +6,7 @@ from project import analyseer, lees_percentage
 
 app = Flask(__name__)
 
-# Voorbeelden die als keuzelijst bij het tickerveld verschijnen (je mag ook iets anders typen)
+# Voorbeelden die als keuzelijst bij het tickerveld verschijnen 
 TICKERS = {
     "AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "NVIDIA", "TSLA": "Tesla", "AMZN": "Amazon",
     "ASML.AS": "ASML (Amsterdam)", "SHELL.AS": "Shell (Amsterdam)", "ADYEN.AS": "Adyen (Amsterdam)",
