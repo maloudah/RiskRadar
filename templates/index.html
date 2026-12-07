@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <title>RiskRadar</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
+        td, th { padding: 4px 10px; text-align: left; }
+        .fout { color: red; }
+    </style>
+</head>
+<body>
+    <h1>RiskRadar</h1>
+    <p>Vul 1 tot 5 aandelen of ETF's in (bijv. AAPL, VT, ASML.AS) met hun percentage.</p>
+
+    {% if fout %}
+        <p class="fout">{{ fout }}</p>
+    {% endif %}
+
+    <form method="post">
+        <table>
+            <tr><th>Ticker</th><th>Percentage</th></tr>
+            {% for i in range(5) %}
+                <tr>
+                    <td><input name="ticker{{ i }}" list="tickers" value="{{ request.form.get('ticker' ~ i, '') }}"></td>
+                    <td><input name="pct{{ i }}" value="{{ request.form.get('pct' ~ i, '') }}"></td>
+                </tr>
+            {% endfor %}
+        </table>
+        <datalist id="tickers">
+            {% for ticker, naam in tickers.items() %}
+                <option value="{{ ticker }}">{{ naam }}</option>
+            {% endfor %}
+        </datalist>
+        <button type="submit">Bereken risico</button>
+    </form>
+
+    {% if uitslag %}
+        <h2>Uitslag</h2>
+        <table>
+            <tr><td>Periode</td><td>{{ uitslag.start }} t/m {{ uitslag.eind }}</td></tr>
+            <tr><td>Volatiliteit per jaar</td><td>{{ "%.1f"|format(uitslag.vol * 100) }}%</td></tr>
+            <tr><td>Maximale daling</td><td>{{ "%.1f"|format(uitslag.daling * 100) }}%</td></tr>
+            <tr><td>Gem. correlatie</td><td>{{ uitslag.corr_tekst }}</td></tr>
+            <tr><td><b>Risicoscore</b></td><td><b>{{ uitslag.score }}/10 ({{ uitslag.niveau }})</b></td></tr>
+        </table>
+        <img src="/static/grafiek.png?{{ uitslag.eind }}{{ uitslag.score }}" alt="Grafiek" width="600">
+    {% endif %}
+</body>
+</html>
